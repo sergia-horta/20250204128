@@ -1,0 +1,32 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Mensajen{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="page-title">Mensajen visitante</h1>
+  <div class="btn-group" role="group" aria-label="Filtru">
+    <a href="?" class="btn btn-soft {% if not filter %}active{% endif %}">Hotu</a>
+    <a href="?filter=unread" class="btn btn-soft {% if filter == 'unread' %}active{% endif %}">Seidauk lee</a>
+  </div>
+</div>
+<div class="panel">
+  {% for m in items %}
+  <div class="msg-row-wrap {% if not m.is_read %}unread{% endif %}">
+    <a class="msg-row" href="{% url 'portfolio:message_detail' m.pk %}">
+      <span class="msg-from">{{ m.name }}</span><span class="msg-subj">{{ m.subject }}</span><span class="msg-date">{{ m.created_at|date:"d M Y, H:i" }}</span>
+    </a>
+    <div class="msg-actions">
+      <form method="post" action="{% url 'portfolio:message_toggle' m.pk %}">{% csrf_token %}
+        <button class="btn btn-sm btn-soft" type="submit">{% if m.is_read %}Marka seidauk lee{% else %}Marka lee ona{% endif %}</button></form>
+      <a class="btn btn-sm btn-soft-danger" href="{% url 'portfolio:message_delete' m.pk %}"><i class="bi bi-trash"></i></a>
+    </div>
+  </div>
+  {% empty %}<p class="empty p-4 mb-0">Seidauk iha mensajen.</p>{% endfor %}
+</div>
+{% if is_paginated %}
+<nav class="mt-3 d-flex gap-2">
+  {% if page_obj.has_previous %}<a class="btn btn-soft" href="?page={{ page_obj.previous_page_number }}{% if filter %}&filter={{ filter }}{% endif %}">Anterior</a>{% endif %}
+  <span class="align-self-center">Pájina {{ page_obj.number }} husi {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a class="btn btn-soft" href="?page={{ page_obj.next_page_number }}{% if filter %}&filter={{ filter }}{% endif %}">Tuir mai</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

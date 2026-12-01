@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Rezumu{% endblock %}
+{% block content %}
+<h1 class="page-title">Bondia, {{ user.first_name|default:user.username }}</h1>
+{% if not profile %}
+<div class="alert alert-warning">Perfil seidauk iha. <a href="{% url 'portfolio:profile_edit' %}">Kria perfil agora</a> atu website hatudu informasaun.</div>
+{% endif %}
+<div class="row g-3 mb-4">
+  {% for label, n, url in counts %}
+  <div class="col-6 col-md-4 col-xl"><a href="{% url url %}" class="stat"><strong>{{ n }}</strong><span>{{ label }}</span></a></div>
+  {% endfor %}
+</div>
+<div class="panel">
+  <div class="panel-head"><h2>Mensajen foun</h2><a href="{% url 'portfolio:message_list' %}">Haree hotu</a></div>
+  {% for m in latest_messages %}
+  <a class="msg-row {% if not m.is_read %}unread{% endif %}" href="{% url 'portfolio:message_detail' m.pk %}">
+    <span class="msg-from">{{ m.name }}</span><span class="msg-subj">{{ m.subject }}</span><span class="msg-date">{{ m.created_at|date:"d M, H:i" }}</span>
+  </a>
+  {% empty %}<p class="empty p-3 mb-0">Seidauk iha mensajen husi visitante.</p>{% endfor %}
+</div>
+{% endblock %}

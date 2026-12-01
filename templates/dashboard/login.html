@@ -1,0 +1,20 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Login{% endblock %}
+{% block shell %}
+<div class="login-wrap">
+  <form method="post" class="login-card">
+    {% csrf_token %}
+    <h1>Login admin</h1>
+    <p>Tama atu jere kontéudu portofóliu.</p>
+    {% for m in messages %}<div class="alert alert-{{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% if form.errors %}<div class="alert alert-danger">Username ka password sala. Koko fali.</div>{% endif %}
+    <label for="id_username" class="form-label">Username</label>
+    <input type="text" name="username" id="id_username" class="form-control mb-3" autofocus autocomplete="username" required>
+    <label for="id_password" class="form-label">Password</label>
+    <input type="password" name="password" id="id_password" class="form-control mb-4" autocomplete="current-password" required>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn btn-lime w-100 btn-lg">Login</button>
+    <a href="{% url 'portfolio:home' %}" class="back-link"><i class="bi bi-arrow-left"></i> Fila ba website</a>
+  </form>
+</div>
+{% endblock %}

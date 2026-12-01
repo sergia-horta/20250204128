@@ -1,0 +1,18 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ msg.subject }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1 class="page-title">{{ msg.subject }}</h1>
+  <a href="{% url 'portfolio:message_list' %}" class="btn btn-soft"><i class="bi bi-arrow-left"></i> Fila</a></div>
+<div class="panel form-panel">
+  <dl class="facts mb-4">
+    <div><dt>Husi</dt><dd>{{ msg.name }}</dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:{{ msg.email }}?subject=Re: {{ msg.subject|urlencode }}">{{ msg.email }}</a></dd></div>
+    <div><dt>Data</dt><dd>{{ msg.created_at|date:"d F Y, H:i" }}</dd></div>
+  </dl>
+  <p class="msg-body">{{ msg.message|linebreaksbr }}</p>
+  <div class="d-flex gap-2 mt-4">
+    <a class="btn btn-lime" href="mailto:{{ msg.email }}?subject=Re: {{ msg.subject|urlencode }}"><i class="bi bi-reply"></i> Responde</a>
+    <a class="btn btn-soft-danger" href="{% url 'portfolio:message_delete' msg.pk %}"><i class="bi bi-trash"></i> Hamoos</a>
+  </div>
+</div>
+{% endblock %}

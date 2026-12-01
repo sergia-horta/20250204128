@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Hamoos{% endblock %}
+{% block content %}
+<div class="panel form-panel confirm">
+  <h1 class="page-title">Hamoos {{ label|lower }}?</h1>
+  <p>Ita sei hamoos <strong>{{ object }}</strong>. Asaun ida-ne'e la bele fila fali.</p>
+  <form method="post" class="d-flex gap-2">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sim, hamoos</button>
+    <a href="{{ back_url }}" class="btn btn-soft">Cancel</a>
+  </form>
+</div>
+{% endblock %}
